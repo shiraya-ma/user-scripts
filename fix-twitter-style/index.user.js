@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fix Twitter Style
 // @namespace    https://www.shiraya.ma/
-// @version      2024-11-15
+// @version      2026-11-04
 // @updateURL    https://github.com/shiraya-ma/user-scripts/raw/refs/heads/main/fix-twitter-style/index.user.js
 // @description  Fix style for little css bugs.
 // @author       https://x.com/shiraya_ma
@@ -10,44 +10,14 @@
 // @grant        none
 // ==/UserScript==
 
-(d => {
-    /** @type { NavigatorUAData | undefined } */
-    const userAgentData = window.navigator.userAgentData;
+/*
+Chromiumのバージョンが上がって、ハイライトした部分が見えなくなる不具合は直ってると思うので
+当該スクリプトは何も処理しないように変更します。
 
-    if (!userAgentData) {
-        return;
-    }
+chrome-extension://dhdgffkkebhmkfjojejmpbldmpobfkfo/options.html#url=aHR0cHM6Ly9naXRodWIuY29tL3NoaXJheWEtbWEvdXNlci1zY3JpcHRzL2Jsb2IvbWFpbi9maXgtdHdpdHRlci1zdHlsZS9pbmRleC51c2VyLmpz&nav=dashboard
+上記URLのダッシュボードから「Fix Twitter Style」を削除できると思います
+*/
 
-    const chromiumRegexp = /^(Chromium||(Google Chrome))$/;
-
-    const chrome = userAgentData.brands.find(brand => chromiumRegexp.test(brand.brand));
-
-    if (!chrome) {
-        return;
-    }
-
-    d.documentElement.setAttribute('data-chromium-version', chrome.version);
-
-    const TARGET_VERSIONS = [
-        '131'
-    ];
-
-    const style = d.createElement('style');
-
-    const selectors = TARGET_VERSIONS.map(ver => `html[data-chromium-version='${ ver }'] div > .public-DraftStyleDefault-block::selection`);
-
-    style.innerHTML = `${selectors.join(',\n')} {\n\tbackground: #72bfb5 !important;\n}`;
-
-    d.head.appendChild(style);
-})(document);
-
-/**
- * @typedef { Object } NavigatorUAData
- * @prop { Brand[] } NavigatorUAData.brands
- * @prop { boolean } NavigatorUAData.mobile
- * @prop { string } NavigatorUAData.platform
- *
- * @typedef { Object } Brand
- * @prop { string } Brand.brand,
- * @prop { string } Brand.version
- */
+(_ => {
+    // 何もしない
+})();
